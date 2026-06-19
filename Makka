@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Projet Web</title>
+    <style>
+        body{
+            background-color: #f4f7f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; flex-direction: column; align-items: center;
+        }
+        .card{
+            background-color: white; width: 400px;
+            padding: 20px; margin: 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 1);
+        }
+        h2{
+            color: #333; text-align: center; border-bottom: 2px solid #3498db;padding-bottom: 10px;
+        }
+        .question{
+            margin: 15px 0; font-weight: bold;
+        }
+        button{
+            width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer;
+            font-size: 16px; margin-top: 10px;
+        }
+
+        #compteur{
+            font-size: 2em; color: blue;
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <h1>Bientot disponible !</h1>
+        <h2>Compte à rebours</h2>
+        <div id="temps">00:00</div>
+    </div>
+
+    <div class="section">
+        <h2>QUIZ</h2>
+        <p> 1. quel est le pays le plus grand au monde ?</p>
+        <input type="radio" name="q1" value="0">Togo
+        <input type="radio" name="q1" value="1">Russie
+        <p> 2. le Maroc est-il un pays d'Afrique ?</p>
+        <input type="radio" name="q2" value="0"> non
+        <input type="radio" name="q2" value="1"> oui
+        <p>3. qui est l'homme le plus riche au monde ?</p>
+        <input type="radio" name="q3" value="0"> Dangote
+        <input type="radio" name="q3" value="1"> Elon Musk
+
+        <br><br>
+        <button onclick="calculerscore()"> Validez le QUIZ</button>
+        <h3 id="Resultat"></h3>
+        <p>Temps passé sur la page: <span id="chrono">0</span>secondes</p>
+    </div>
+    <script>
+        // compte à rebours
+        let sec= 60; 
+        let timer= setInterval(function(){
+            sec--;
+            document.getElementById('temps').innerText = sec + "secondes restantes";
+            if(sec<=0) clearInterval(timer);
+        }, 1000);
+
+        // chronomètre simple
+        let chrono = 0;
+        setInterval(function(){
+            chrono++;
+            document.getElementById('chrono').innerText = chrono;
+        }, 1000);
+
+        // calcul du score
+        function calculerscore(){
+            let score = 0;
+            // on récupère le choix de l'utilisateur
+            let r1 = document.querySelector('input[name = "q1"]: checked');
+            let r2 = document.querySelector('input[name = "q2"]: checked');
+            let r3 = document.querySelector('input[name = "q3"]: checked');
+            // si une réponse est choisie, on ajoute sa reponse 0 ou 1 au score
+            if(r1) score += parseInt(r1.value);
+            if(r2) score += parseInt(r2.value);
+            if(r3) score += parseInt(r3.value);
+        
+            // on affiche le résultat
+            document.getElementById('resultat').innerText = " votre score est de " +score+ "/3"; 
+        }
+    </script>
+</body>
+</html>
+   <h1> CALCULATOR </h1>
+    <form nom="PSP" action="page de traitement">
+        <label for="num 1">num 1:</label> 
+        <input type="number"name="num 1" placeholder="Entrez votre num 1"><br>
+        <label for="num 2">num 2:</label> 
+        <input type="number"name="num 2" placeholder="Entrez votre num 2" size="60"/></br>
+        <fieldset>
+            <legend>Resultat</legend>
+            <h1 id="Resultat">0</h1>
+        </fieldset>
+        <fieldset>
+            <legend>Actions</legend>
+            <button type="submit" id="plus">+</button>
+            <button type="submit" id="moins">-</button>
+            <button type="submit" id="fois">*</button>
+            <button type="submit" id="div">/</button>
+           <script>
+                function somme(){
+                    var num 1=getElementById("num 1").value;
+                    alert(num 1);
+                    var num 2=getElementById("num 2").value;
+                    alert(num 2);
+                    parseInt(num 1)+parseInt(num 2);
+                    Number(num 1)+Number(num 2);
+                    document.getElementById("Resultat").textContent=Number(num 1)+Number("num 2") ;  
+                }       
+            </script>
+        </fieldset>
+</body>
+</html>
